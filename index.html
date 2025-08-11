@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced telecom data analysis tool for CDR, IPDR, Tower dump and ILD analysis. Upload CSV, Excel and text files for detailed reports.">
+    <meta name="keywords" content="CDR analysis, IPDR analysis, Tower dump, ILD, telecom data, data analysis">
+    <title>TelecomPro Analytics | Advanced Telecom Data Analysis Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a2530;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(26, 37, 48, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-signup {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-signup:hover {
+            background: #2980b9;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a2530"/><path d="M0 0L100 100M100 0L0 100" stroke="%232c3e50" stroke-width="1"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #bdc3c7;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--secondary), #2ecc71);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Tools Section */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: #bdc3c7;
+            font-size: 1.1rem;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .tool-card {
+            background: rgba(26, 37, 48, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-card p {
+            color: #bdc3c7;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* File Upload Section */
+        .upload-section {
+            background: rgba(26, 37, 48, 0.8);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .upload-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .upload-options {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .upload-area {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .tool-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .tool-btn {
+            padding: 1rem;
+            background: rgba(26, 37, 48, 0.8);
+            border: 2px solid rgba(52, 152, 219, 0.3);
+            border-radius: 8px;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .tool-btn.active, .tool-btn:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .file-drop-area {
+            border: 3px dashed rgba(52, 152, 219, 0.5);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            background: rgba(26, 37, 48, 0.5);
+        }
+        
+        .file-drop-area:hover, .file-drop-area.dragover {
+            border-color: var(--secondary);
+            background: rgba(26, 37, 48, 0.7);
+        }
+        
+        .file-drop-area i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .file-drop-area h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .file-drop-area p {
+            color: #bdc3c7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(26, 37, 48, 0.7);
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .file-info.active {
+            display: block;
+        }
+        
+        /* Ad Space */
+        .ad-space {
+            background: rgba(26, 37, 48, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 3rem 0;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        .ad-space h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .ad-container {
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(26, 37, 48, 0.5);
+            border-radius: 8px;
+            border: 1px dashed rgba(52, 152, 219, 0.5);
+        }
+        
+        /* Report Section */
+        .report-section {
+            background: rgba(26, 37, 48, 0.8);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .report-section.active {
+            display: block;
+        }
+        
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(26, 37, 48, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .stat-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .stat-card p {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .chart-container {
+            background: rgba(26, 37, 48, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        .chart-placeholder {
+            text-align: center;
+            color: #bdc3c7;
+        }
+        
+        .chart-placeholder i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            display: flex;
+            gap: 1.5rem;
+            background: rgba(26, 37, 48, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+        
+        .feature-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .feature-content p {
+            color: #bdc3c7;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(11, 19, 30, 0.95);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                padding: 1rem;
+                transform: translateY(-150%);
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .upload-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .upload-section, .report-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <h1>TelecomPro Analytics</h1>
+            </div>
+            
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Tools</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-login">Login</button>
+                <button class="btn btn-signup">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Advanced Telecom Data Analysis Platform</h2>
+            <p>Powerful tools for analyzing CDR, IPDR, Tower Dump, and ILD data. Upload your files and get actionable insights in seconds.</p>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Start Free Trial</button>
+                <button class="btn btn-outline">View Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Analysis Tools</h2>
+                <p>Select the right tool for your telecom data analysis needs</p>
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>CDR Analysis</h3>
+                    <p>Analyze Call Detail Records to gain insights into call patterns, duration, and network performance.</p>
+                    <button class="btn btn-outline">Select Tool</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>IPDR Analysis</h3>
+                    <p>Process Internet Protocol Detail Records to monitor data usage, bandwidth, and network traffic.</p>
+                    <button class="btn btn-outline">Select Tool</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-tower-cell"></i>
+                    </div>
+                    <h3>Tower Dump Analysis</h3>
+                    <p>Examine tower dump data to identify device connections, location patterns, and network coverage.</p>
+                    <button class="btn btn-outline">Select Tool</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>ILD Analysis</h3>
+                    <p>Analyze Interconnect Detail Records for billing verification and inter-carrier settlements.</p>
+                    <button class="btn btn-outline">Select Tool</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Space -->
+    <section class="section">
+        <div class="container">
+            <div class="ad-space">
+                <h3>Advertisement Space</h3>
+                <div class="ad-container">
+                    <div class="ad-content">
+                        <p>Google AdSense Ad Unit</p>
+                        <small>Ad unit ID: ADS-XXXX-YYYY</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Upload Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upload Your Data</h2>
+                <p>Select a tool and upload your CSV, Excel, or text files for analysis</p>
+            </div>
+            
+            <div class="upload-section">
+                <div class="upload-container">
+                    <div class="upload-options">
+                        <h3>Select Analysis Tool</h3>
+                        <div class="tool-selector">
+                            <div class="tool-btn active">CDR</div>
+                            <div class="tool-btn">IPDR</div>
+                            <div class="tool-btn">Tower Dump</div>
+                            <div class="tool-btn">ILD</div>
+                        </div>
+                        
+                        <h3>File Requirements</h3>
+                        <ul style="list-style: none; margin-top: 1rem; color: #bdc3c7;">
+                            <li><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> CSV, XLSX, or TXT formats</li>
+                            <li><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> Max file size: 100MB</li>
+                            <li><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> Properly formatted columns</li>
+                            <li><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> UTF-8 encoding recommended</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="upload-area">
+                        <div class="file-drop-area" id="dropArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Upload Your Files</h3>
+                            <p>Drag & drop your files here or click to browse</p>
+                            <p style="font-size: 0.9rem;">Supported formats: .csv, .xlsx, .xls, .txt</p>
+                            <button class="btn btn-primary" style="margin-top: 1rem;">Browse Files</button>
+                            <input type="file" class="file-input" id="fileInput" accept=".csv,.xlsx,.xls,.txt" multiple>
+                        </div>
+                        
+                        <div class="file-info" id="fileInfo">
+                            <h4>Selected Files:</h4>
+                            <ul id="fileList" style="margin-top: 1rem; list-style: none;"></ul>
+                            <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Analyze Files</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Section (Initially Hidden) -->
+    <section class="section">
+        <div class="container">
+            <div class="report-section" id="reportSection">
+                <div class="report-header">
+                    <h2>Analysis Report</h2>
+                    <div>
+                        <button class="btn btn-outline" style="margin-right: 10px;">
+                            <i class="fas fa-download"></i> Export PDF
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-redo"></i> New Analysis
+                        </button>
+                    </div>
+                </div>
+                
+                <h3>CDR Analysis Summary</h3>
+                <div class="report-stats">
+                    <div class="stat-card">
+                        <h3>Total Calls</h3>
+                        <p>24,892</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg. Duration</h3>
+                        <p>4.2 min</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Peak Hours</h3>
+                        <p>14:00-16:00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Top Location</h3>
+                        <p>Downtown</p>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Data Visualization</h3>
+                        <p>Interactive charts and graphs will appear here after analysis</p>
+                    </div>
+                </div>
+                
+                <h3>Detailed Analysis</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-table"></i>
+                        <h3>Data Insights</h3>
+                        <p>Detailed call patterns, anomaly detection, and recommendations will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" style="background: rgba(11, 19, 30, 0.8);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Powerful Features</h2>
+                <p>Everything you need for comprehensive telecom data analysis</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Real-time Processing</h3>
+                        <p>Analyze large datasets in seconds with our high-performance processing engine.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Advanced Security</h3>
+                        <p>Enterprise-grade security with encryption and compliance with telecom regulations.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Visual Analytics</h3>
+                        <p>Interactive dashboards and visualizations to uncover hidden patterns in your data.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Cloud Integration</h3>
+                        <p>Connect directly to your cloud storage for seamless data import and export.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>AI-Powered Insights</h3>
+                        <p>Get predictive analytics and automated anomaly detection using machine learning.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Mobile Optimization</h3>
+                        <p>Access your analytics and reports from any device, anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-satellite-dish"></i>
+                        <h3>TelecomPro Analytics</h3>
+                    </div>
+                    <p style="margin: 1.5rem 0; color: #bdc3c7;">Advanced telecom data analysis tools for CDR, IPDR, Tower dump and ILD analysis.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">CDR Analysis</a></li>
+                        <li><a href="#">IPDR Analysis</a></li>
+                        <li><a href="#">Tower Dump Analysis</a></li>
+                        <li><a href="#">ILD Analysis</a></li>
+                        <li><a href="#">Data Visualization</a></li>
+                        <li><a href="#">Report Generation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TelecomPro Analytics. All rights reserved. Designed with ❤️ for telecom professionals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const nav = document.querySelector('nav');
+        
+        mobileToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Tool selection
+        const toolBtns = document.querySelectorAll('.tool-btn');
+        
+        toolBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                toolBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+            });
+        });
+        
+        // File upload functionality
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileList = document.getElementById('fileList');
+        const reportSection = document.getElementById('reportSection');
+        
+        // Open file browser when button is clicked
+        dropArea.querySelector('button').addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // Handle file selection
+        fileInput.addEventListener('change', handleFiles);
+        
+        // Handle drag and drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('dragover');
+        }
+        
+        dropArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+        
+        function handleFiles(e) {
+            const files = e.target?.files || e;
+            
+            if (files.length > 0) {
+                fileList.innerHTML = '';
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const listItem = document.createElement('li');
+                    listItem.innerHTML = `
+                        <i class="fas fa-file" style="margin-right: 10px; color: #3498db;"></i>
+                        ${file.name} (${formatFileSize(file.size)})
+                    `;
+                    fileList.appendChild(listItem);
+                }
+                
+                fileInfo.classList.add('active');
+            }
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Analyze button functionality
+        document.querySelector('.file-info .btn').addEventListener('click', () => {
+            // Show report section
+            reportSection.classList.add('active');
+            
+            // Scroll to report section
+            reportSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // New Analysis button functionality
+        document.querySelector('.report-header .btn-primary').addEventListener('click', () => {
+            // Hide report section
+            reportSection.classList.remove('active');
+            
+            // Reset file input
+            fileInput.value = '';
+            fileInfo.classList.remove('active');
+            fileList.innerHTML = '';
+            
+            // Scroll to upload section
+            document.querySelector('.upload-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
